@@ -37,4 +37,4 @@
 - Inherited the scientific workspace, interactive plotting and matrix customization, data interoperability, diagnostics, optional integrations and security hardening of the audited 2.3.3 baseline. Retained all earlier regression tests and added independent identity/coexistence checks.
 - No new runtime npm dependency or telemetry. No external API is called by default.
 
-The development history of the original project is preserved in [the baseline changelog](docs/BASELINE-CHANGELOG.md). See [the audit](docs/AUDIT.md) and [verification](docs/verification.md) for tested behavior and pending desktop release gates.
+The development history of the original project is preserved in [the baseline changelog](https://github.com/sarahsalary/pydata-studio/blob/main/docs/BASELINE-CHANGELOG.md). See [the audit](docs/AUDIT.md) and [verification](docs/verification.md) for tested behavior and pending desktop release gates.

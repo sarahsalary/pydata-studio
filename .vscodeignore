@@ -12,3 +12,12 @@ RELEASE-CHECKS.md
 release-output/**
 release-gate.ps1
 docs/release-evidence/**
+
+# Historical development records remain in GitHub, not in the VSIX.
+docs/AUDIT-2.3.1.md
+docs/AUDIT-2.3.2.md
+docs/AUDIT-baseline-2.3.3.md
+docs/BASELINE-CHANGELOG.md
+docs/PERFORMANCE.md
+docs/verification-baseline-2.3.3.md
+docs/RELEASE-AUDIT-1.0.3.md

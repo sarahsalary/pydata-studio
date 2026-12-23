@@ -22,7 +22,7 @@ Use **PyData Studio: Run Automated Self-Test** (or the Workspace **Complete vali
 
 PyData Studio is a standalone extension from the same author, based on the audited Python Variable Explorer 2.3.3 codebase. Its identifier is `sarah-salary.pydata-studio`; the older extension is not a dependency, and installing this package does not update or remove it. Commands, settings, Activity Bar, CodeLens labels, default keyboard chords, Python workers, secrets and appearance/recovery storage are separate. No settings or API keys are migrated automatically. You may manually exchange supported NPZ files between the products. If both products have auto-run enabled, both may execute a saved script independently; enable that feature in only one unless you intentionally want both.
 
-This is an independent release, not a new implementation from scratch. See the [independence audit](docs/AUDIT.md), [verification](docs/verification.md) and [baseline changelog](docs/BASELINE-CHANGELOG.md).
+This is an independent release, not a new implementation from scratch. See the [independence audit](docs/AUDIT.md), [verification](docs/verification.md) and [baseline changelog](https://github.com/sarahsalary/pydata-studio/blob/main/docs/BASELINE-CHANGELOG.md).
 
 ## Quick start for new users
 
@@ -235,3 +235,7 @@ Developed by **Sarah Salary**, a Persian-speaking developer, for the global scie
 این افزونه به‌دست Sarah Salary، توسعه‌دهنده‌ای فارسی‌زبان، برای جامعهٔ جهانی پایتون علمی ساخته شده است. هدف آن فراهم‌کردن محیطی کاربردی، زیبا و قابل شخصی‌سازی برای پژوهشگران، مهندسان و برنامه‌نویسان است. از بازخورد کاربران فارسی‌زبان و دیگر کاربران استقبال می‌کنم.
 
 Copyright © 2026 Sarah Salary.
+
+## Security
+
+See the [security policy and dependency advisory](SECURITY.md). Run only trusted Python code in trusted workspaces.
