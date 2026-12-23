@@ -1,0 +1,9 @@
+*.vsix
+__pycache__/
+*.pyc
+node_modules/
+.env
+.venv/
+*.npz
+
+docs/release-evidence/*.json

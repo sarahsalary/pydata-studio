@@ -1,0 +1,484 @@
+{
+  "name": "pydata-studio",
+  "displayName": "PyData Studio - Python Variable Explorer & Data Viewer",
+  "publisher": "sarah-salary",
+  "version": "1.0.4",
+  "description": "Explore, edit and visualize Python variables, NumPy arrays, pandas DataFrames and scientific data with interactive plots, matrix tools and persistent workspaces.",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./extension.js",
+  "categories": [
+    "Data Science"
+  ],
+  "activationEvents": [
+    "onLanguage:python"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "pydatastudio.run",
+        "title": "Run Python File in PyData Studio",
+        "category": "PyData Studio",
+        "icon": "$(play-circle)"
+      },
+      {
+        "command": "pydatastudio.selection",
+        "title": "Run Selection or Line in PyData Studio",
+        "category": "PyData Studio",
+        "icon": "$(run)"
+      },
+      {
+        "command": "pydatastudio.console",
+        "title": "Python Command",
+        "category": "PyData Studio",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "pydatastudio.reset",
+        "title": "Stop and Clear Session",
+        "category": "PyData Studio",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "pydatastudio.filter",
+        "title": "Filter Variables",
+        "category": "PyData Studio",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "pydatastudio.refresh",
+        "title": "Refresh Variables",
+        "category": "PyData Studio",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "pydatastudio.show",
+        "title": "Open Variable",
+        "category": "PyData Studio",
+        "icon": "$(table)"
+      },
+      {
+        "command": "pydatastudio.interpreter",
+        "title": "Set Python Executable",
+        "category": "PyData Studio",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "pydatastudio.save",
+        "title": "Save Arrays and Scalars",
+        "category": "PyData Studio",
+        "icon": "$(save)"
+      },
+      {
+        "command": "pydatastudio.load",
+        "title": "Load NPZ Workspace",
+        "category": "PyData Studio",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "pydatastudio.runCell",
+        "title": "Run Cell in PyData Studio",
+        "category": "PyData Studio",
+        "icon": "$(play)"
+      },
+      {
+        "command": "pydatastudio.compare",
+        "title": "Compare Variables",
+        "category": "PyData Studio",
+        "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "pydatastudio.importData",
+        "title": "Import CSV / Excel / MAT",
+        "category": "PyData Studio",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "pydatastudio.setAIKey",
+        "title": "Set Optional AI API Key",
+        "category": "PyData Studio",
+        "icon": "$(key)"
+      },
+      {
+        "command": "pydatastudio.newSession",
+        "title": "New Python Session",
+        "category": "PyData Studio",
+        "icon": "$(add)"
+      },
+      {
+        "command": "pydatastudio.switchSession",
+        "title": "Switch Python Session",
+        "category": "PyData Studio",
+        "icon": "$(layers)"
+      },
+      {
+        "command": "pydatastudio.interrupt",
+        "title": "Interrupt PyData Studio Python",
+        "category": "PyData Studio",
+        "icon": "$(debug-pause)"
+      },
+      {
+        "command": "pydatastudio.diagnostics",
+        "title": "Kernel Diagnostics and Execution History",
+        "category": "PyData Studio",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "pydatastudio.profile",
+        "title": "Scientific Data Inspector",
+        "category": "PyData Studio",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "pydatastudio.jupyter",
+        "title": "Inspect Jupyter Notebook Variables",
+        "category": "PyData Studio",
+        "icon": "$(notebook)"
+      },
+      {
+        "command": "pydatastudio.debug",
+        "title": "Inspect Paused Python Debugger",
+        "category": "PyData Studio",
+        "icon": "$(debug)"
+      },
+      {
+        "command": "pydatastudio.recoverySave",
+        "title": "Save Local Recovery Snapshot",
+        "category": "PyData Studio",
+        "icon": "$(save)"
+      },
+      {
+        "command": "pydatastudio.recoveryLoad",
+        "title": "Restore Local Recovery Snapshot",
+        "category": "PyData Studio",
+        "icon": "$(history)"
+      },
+      {
+        "command": "pydatastudio.recoveryDelete",
+        "title": "Delete Local Recovery Snapshot",
+        "category": "PyData Studio",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "pydatastudio.closeSession",
+        "title": "Close Python Session",
+        "category": "PyData Studio",
+        "icon": "$(close)"
+      },
+      {
+        "command": "pydatastudio.sample",
+        "title": "Open Interactive Sample",
+        "category": "PyData Studio",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "pydatastudio.userGuide",
+        "title": "Open User Guide",
+        "category": "PyData Studio",
+        "icon": "$(book)"
+      },
+      {
+        "command": "pydatastudio.selfTest",
+        "title": "Run Automated Self-Test",
+        "category": "PyData Studio"
+      },
+      {
+        "command": "pydatastudio.completeValidation",
+        "title": "Run Complete Validation",
+        "category": "PyData Studio"
+      },
+      {
+        "command": "pydatastudio.rateReview",
+        "title": "Rate & Review",
+        "category": "PyData Studio"
+      },
+      {
+        "command": "pydatastudio.exportValidation",
+        "title": "Export Validation Report",
+        "category": "PyData Studio"
+      },
+      {
+        "command": "pydatastudio.environmentHealth",
+        "title": "Check Python Environment Health",
+        "category": "PyData Studio"
+      },
+      {
+        "command": "pydatastudio.benchmark",
+        "title": "Run Performance Benchmark",
+        "category": "PyData Studio"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pydatastudio",
+          "title": "PyData Studio",
+          "icon": "workspace.svg"
+        }
+      ]
+    },
+    "views": {
+      "pydatastudio": [
+        {
+          "id": "pydatastudio.variables",
+          "name": "Workspace",
+          "type": "webview",
+          "icon": "workspace.svg"
+        }
+      ]
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "pydatastudio.run",
+          "when": "editorLangId == python",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "pydatastudio.selection",
+          "when": "editorLangId == python",
+          "group": "1_modification@1"
+        },
+        {
+          "command": "pydatastudio.runCell",
+          "when": "editorLangId == python",
+          "group": "1_modification@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "pydatastudio.console",
+          "when": "view == pydatastudio.variables",
+          "group": "navigation@0"
+        },
+        {
+          "command": "pydatastudio.filter",
+          "when": "view == pydatastudio.variables",
+          "group": "navigation@1"
+        },
+        {
+          "command": "pydatastudio.refresh",
+          "when": "view == pydatastudio.variables",
+          "group": "navigation@2"
+        },
+        {
+          "command": "pydatastudio.reset",
+          "when": "view == pydatastudio.variables",
+          "group": "navigation@3"
+        },
+        {
+          "command": "pydatastudio.newSession",
+          "when": "view == pydatastudio.variables",
+          "group": "2_session@0"
+        },
+        {
+          "command": "pydatastudio.switchSession",
+          "when": "view == pydatastudio.variables",
+          "group": "2_session@1"
+        },
+        {
+          "command": "pydatastudio.interrupt",
+          "when": "view == pydatastudio.variables",
+          "group": "2_session@2"
+        },
+        {
+          "command": "pydatastudio.diagnostics",
+          "when": "view == pydatastudio.variables",
+          "group": "2_session@3"
+        },
+        {
+          "command": "pydatastudio.jupyter",
+          "when": "view == pydatastudio.variables",
+          "group": "2_session@4"
+        },
+        {
+          "command": "pydatastudio.debug",
+          "when": "view == pydatastudio.variables",
+          "group": "2_session@5"
+        },
+        {
+          "command": "pydatastudio.recoverySave",
+          "when": "view == pydatastudio.variables",
+          "group": "2_session@6"
+        },
+        {
+          "command": "pydatastudio.recoveryLoad",
+          "when": "view == pydatastudio.variables",
+          "group": "2_session@7"
+        },
+        {
+          "command": "pydatastudio.recoveryDelete",
+          "when": "view == pydatastudio.variables",
+          "group": "2_session@8"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "pydatastudio.show",
+          "when": "false"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "pydatastudio.run",
+        "key": "ctrl+k ctrl+alt+r",
+        "when": "editorTextFocus && editorLangId == python"
+      },
+      {
+        "command": "pydatastudio.selection",
+        "key": "ctrl+k ctrl+alt+l",
+        "when": "editorTextFocus && editorLangId == python"
+      },
+      {
+        "command": "pydatastudio.runCell",
+        "key": "ctrl+k ctrl+alt+c",
+        "when": "editorTextFocus && editorLangId == python"
+      },
+      {
+        "command": "pydatastudio.interrupt",
+        "key": "ctrl+k ctrl+alt+i",
+        "when": "true"
+      }
+    ],
+    "configuration": {
+      "title": "PyData Studio",
+      "properties": {
+        "pydatastudio.pythonPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Absolute Python executable; empty uses selected environment or PATH."
+        },
+        "pydatastudio.autoRunOnSave": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Execute saved Python files in the live session (trusted workspaces only)."
+        },
+        "pydatastudio.ai.enabled": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "description": "Allow optional remote code generation after confirmation. No values are sent."
+        },
+        "pydatastudio.ai.model": {
+          "type": "string",
+          "default": "gpt-4.1-mini",
+          "scope": "application",
+          "description": "OpenAI API model for optional code generation."
+        },
+        "pydatastudio.autoRecovery": {
+          "type": "boolean",
+          "default": false,
+          "scope": "window",
+          "description": "Opt in to saving supported arrays and scalars to unencrypted local workspace storage after successful executions."
+        },
+        "pydatastudio.requestTimeoutSeconds": {
+          "type": "number",
+          "default": 60,
+          "minimum": 0,
+          "maximum": 86400,
+          "description": "Maximum seconds per Python request. 0 disables the timeout. A timeout stops the worker and discards unsaved live variables."
+        },
+        "pydatastudio.reviewReminder.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Offer an optional, local-only review reminder after sustained successful use."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "pydatastudio.getStarted",
+        "title": "Get started with PyData Studio",
+        "description": "Explore, style, and plot your first live variables.",
+        "steps": [
+          {
+            "id": "pydatastudio.setup",
+            "title": "Choose Python",
+            "description": "Select a Python 3.9+ environment with NumPy and pandas. [Set Python executable](command:pydatastudio.interpreter)",
+            "media": {
+              "markdown": "docs/setup.md"
+            },
+            "completionEvents": [
+              "onCommand:pydatastudio.interpreter"
+            ]
+          },
+          {
+            "id": "pydatastudio.sample",
+            "title": "Open the sample",
+            "description": "[Open sample](command:pydatastudio.sample) and run it with Ctrl+K, Ctrl+Alt+R.",
+            "media": {
+              "markdown": "docs/sample.md"
+            },
+            "completionEvents": [
+              "onCommand:pydatastudio.sample"
+            ]
+          },
+          {
+            "id": "pydatastudio.explore",
+            "title": "Explore and style variables",
+            "description": "[Focus Workspace](command:pydatastudio.variables.focus), double-click a variable and open Matrix styling or Appearance.",
+            "media": {
+              "markdown": "docs/styling.md"
+            },
+            "completionEvents": [
+              "onCommand:pydatastudio.variables.focus"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "author": {
+    "name": "Sarah Salary"
+  },
+  "keywords": [
+    "python",
+    "variable explorer",
+    "python variable explorer",
+    "data viewer",
+    "numpy",
+    "pandas",
+    "dataframe viewer",
+    "matrix editor",
+    "array viewer",
+    "python workspace",
+    "scientific computing",
+    "data visualization",
+    "plotly",
+    "signal processing",
+    "fft",
+    "spyder",
+    "matlab",
+    "jupyter",
+    "data analysis",
+    "interactive plots"
+  ],
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "scripts": {
+    "test": "python tests/kernel_test.py && node tests/host.js && python tests/features_test.py && node tests/cells_test.js && python tests/advanced_test.py && node tests/integrations_test.js && node tests/sessions_test.js && python tests/interrupt_test.py && node tests/appearance_test.js && python tests/audit_test.py && node tests/transport_test.js && python tests/hardening_test.py && python tests/review_test.py && node tests/review_host_test.js && node tests/coexistence_test.js && node tests/recovery_host_test.js && python self_test.py && node tests/reminder_test.js && python tests/release_test.py",
+    "package": "npx @vscode/vsce package"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sarahsalary/pydata-studio.git"
+  },
+  "homepage": "https://github.com/sarahsalary/pydata-studio#readme",
+  "bugs": {
+    "url": "https://github.com/sarahsalary/pydata-studio/issues"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "sarah-salary.python-variable-explore",
+  "commands": [
+    "pyws.run",
+    "pyws.selection",
+    "pyws.console",
+    "pyws.reset",
+    "pyws.filter",
+    "pyws.refresh",
+    "pyws.show",
+    "pyws.interpreter",
+    "pyws.save",
+    "pyws.load",
+    "pyws.runCell",
+    "pyws.compare",
+    "pyws.importData",
+    "pyws.setAIKey",
+    "pyws.newSession",
+    "pyws.switchSession",
+    "pyws.interrupt",
+    "pyws.diagnostics",
+    "pyws.profile",
+    "pyws.jupyter",
+    "pyws.debug",
+    "pyws.recoverySave",
+    "pyws.recoveryLoad",
+    "pyws.recoveryDelete",
+    "pyws.closeSession",
+    "pyws.sample"
+  ],
+  "containers": [
+    "pyworkspace"
+  ],
+  "views": [
+    "pyws.variables"
+  ],
+  "settings": [
+    "pyworkspace.pythonPath",
+    "pyworkspace.autoRunOnSave",
+    "pyworkspace.ai.enabled",
+    "pyworkspace.ai.model",
+    "pyworkspace.autoRecovery"
+  ],
+  "shortcuts": [
+    "ctrl+alt+enter",
+    "alt+enter",
+    "ctrl+alt+shift+enter",
+    "ctrl+alt+shift+i"
+  ],
+  "walkthroughs": [
+    "pyws.getStarted"
+  ]
+}

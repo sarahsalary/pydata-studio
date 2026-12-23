@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('assert');const {sanitize,createAppearance}=require('../appearance');
+(async()=>{let data={};const storage={get:k=>data[k],update:async(k,v)=>data[k]=JSON.parse(JSON.stringify(v))};let a=createAppearance(storage);
+assert.deepStrictEqual(sanitize('global',{theme:'ocean',accent:'#AABBCC',fontSize:999,evil:'url(x)',surface:'red'}),{accent:'#aabbcc',theme:'ocean',fontSize:20});
+await a.set('grid','Default','A',{columns:{0:'#123456',17:'#abcdef',x:'#ffffff'},rows:{},cells:{'0,1':'#fedcba'},format:'fixed',digits:3});
+assert.deepStrictEqual(a.get('grid','Default','A').columns,{'0':'#123456','17':'#abcdef'});assert.deepStrictEqual(a.get('grid','Other','A').columns,{});
+await a.set('global','','',{theme:'paper',stripe:false});a=createAppearance(storage);assert.equal(a.get('global').theme,'paper');assert.equal(a.get('grid','Default','A').cells['0,1'],'#fedcba');
+await a.set('grid','Default','A',null);assert.deepStrictEqual(a.get('grid','Default','A').columns,{});
+assert.deepStrictEqual(sanitize('plot',{series:['#ffffff','bad'],width:0,scale:'Turbo'}),{scale:'Turbo',width:1,series:['#ffffff',null]});
+console.log('Appearance persistence and validation passed');})().catch(e=>{console.error(e);process.exitCode=1;});

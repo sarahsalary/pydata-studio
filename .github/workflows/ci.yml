@@ -1,0 +1,46 @@
+name: Extension checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        python: ['3.9', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install numpy pandas scipy matplotlib openpyxl tabulate jinja2 psutil
+      - run: npm test
+  browser-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install playwright pillow numpy pandas
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/webview_test.py
+      - run: python tests/styling_test.py
+      - name: Configure repository metadata for documentation links
+        run: npm pkg set "repository.type=git" "repository.url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+      - run: npx --yes @vscode/vsce package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pydata-studio-vsix
+          path: '*.vsix'

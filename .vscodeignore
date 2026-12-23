@@ -1,0 +1,14 @@
+.vscode/**
+.gitignore
+tests/**
+**/__pycache__/**
+**/*.pyc
+*.vsix
+*.npz
+
+.github/**
+RELEASE-CHECKS.md
+
+release-output/**
+release-gate.ps1
+docs/release-evidence/**

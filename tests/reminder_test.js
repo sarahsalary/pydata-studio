@@ -1,0 +1,12 @@
+const assert = require('assert');
+const {advance, eligible} = require('../review-reminder');
+const day = 86400000, start = Date.UTC(2026,0,1);
+let s;
+for(let i=0;i<10;i++) s=advance(s,start+(i%3)*day);
+assert(!eligible(s,start+2*day));
+assert(eligible(s,start+7*day));
+s.prompts=1;s.next=start+37*day;
+assert(!eligible(s,start+8*day));assert(eligible(s,start+37*day));
+s.prompts=2;assert(!eligible(s,start+100*day));
+s.prompts=0;s.stopped=true;assert(!eligible(s,start+100*day));
+console.log('Review reminder policy passed');
