@@ -55,6 +55,22 @@ jobs:
         with:
           name: pydata-studio-vsix
           path: '*.vsix'
+  package-preview:
+    needs: [regression, browser, security-plotly]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npx --yes @vscode/vsce package --out PyData-Studio-Preview.vsix
+      - run: sha256sum PyData-Studio-Preview.vsix > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v5
+        with:
+          name: pydata-studio-preview
+          path: |
+            PyData-Studio-Preview.vsix
+            SHA256SUMS.txt
   security-python:
     runs-on: ubuntu-22.04
     steps:
@@ -101,3 +117,4 @@ jobs:
         with:
           name: plotly-security-report
           path: ${{ runner.temp }}/plotly-audit.json
+
