@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: extension-checks-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   regression:
     strategy:
@@ -23,8 +26,7 @@ jobs:
           node-version: '22'
       - run: python -m pip install numpy pandas scipy matplotlib openpyxl tabulate jinja2 psutil
       - run: npm test
-  browser-and-package:
-    needs: [regression, security]
+  browser:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v5
@@ -38,6 +40,14 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/webview_test.py
       - run: python tests/styling_test.py
+  package:
+    needs: [regression, browser, security-python, security-plotly]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
       - name: Configure repository metadata for documentation links
         run: npm pkg set "repository.type=git" "repository.url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
       - run: npx --yes @vscode/vsce package --out PyData-Studio.vsix
@@ -45,7 +55,7 @@ jobs:
         with:
           name: pydata-studio-vsix
           path: '*.vsix'
-  security:
+  security-python:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v5
@@ -62,7 +72,21 @@ jobs:
           python -m pip freeze > "$RUNNER_TEMP/python-requirements.txt"
           python -m venv "$RUNNER_TEMP/audit-env"
           "$RUNNER_TEMP/audit-env/bin/python" -m pip install pip-audit
-          "$RUNNER_TEMP/audit-env/bin/python" -m pip_audit -r "$RUNNER_TEMP/python-requirements.txt"
+          "$RUNNER_TEMP/audit-env/bin/python" -m pip_audit -r "$RUNNER_TEMP/python-requirements.txt" --format json --output "$RUNNER_TEMP/python-audit.json"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: python-security-report
+          path: |
+            ${{ runner.temp }}/python-audit.json
+            ${{ runner.temp }}/python-requirements.txt
+  security-plotly:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
       - name: Verify and audit bundled Plotly
         run: |
           mkdir -p "$RUNNER_TEMP/plotly-audit"
@@ -71,4 +95,9 @@ jobs:
           npm install --ignore-scripts --save-exact plotly.js-dist-min@3.3.1
           sha256sum "$GITHUB_WORKSPACE/media/plotly.min.js" node_modules/plotly.js-dist-min/plotly.min.js
           cmp "$GITHUB_WORKSPACE/media/plotly.min.js" node_modules/plotly.js-dist-min/plotly.min.js
-          npm audit
+          npm audit --json > "$RUNNER_TEMP/plotly-audit.json"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: plotly-security-report
+          path: ${{ runner.temp }}/plotly-audit.json
