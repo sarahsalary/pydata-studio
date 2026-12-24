@@ -1,0 +1,42 @@
+name: Native protected preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-preview:
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-22.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Install preview build dependencies
+        run: python -m pip install Cython==3.2.4 setuptools numpy pandas scipy matplotlib openpyxl tabulate jinja2 psutil
+      - name: Build and test native core
+        run: python tools/build_native_preview.py --source . --output "${{ runner.temp }}/pds-native"
+      - name: Install packaging tools
+        run: npm install --prefix "${{ runner.temp }}/pds-tools" --no-save esbuild @vscode/vsce
+      - name: Minify and package platform preview
+        run: python tools/package_native_preview.py "${{ runner.temp }}/pds-native" "${{ runner.temp }}/pds-artifacts" "${{ runner.temp }}/pds-tools"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: native-preview-${{ matrix.os }}-cp311
+          path: ${{ runner.temp }}/pds-artifacts/*
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: native-validation-${{ matrix.os }}-cp311
+          path: ${{ runner.temp }}/pds-native/native-validation.json
+          if-no-files-found: warn
+          retention-days: 3
