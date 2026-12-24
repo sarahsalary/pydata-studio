@@ -2,7 +2,7 @@
   "name": "pydata-studio",
   "displayName": "PyData Studio - Python Variable Explorer & Data Viewer",
   "publisher": "sarah-salary",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Explore, edit and visualize Python variables, NumPy arrays, pandas DataFrames and scientific data with interactive plots, matrix tools and persistent workspaces.",
   "icon": "icon.png",
   "engines": {
